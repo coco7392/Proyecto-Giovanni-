@@ -1,0 +1,678 @@
+/* ========================================
+   1. VARIABLES CSS PERSONALIZADAS
+   ======================================== */
+:root {
+    /* Paleta de colores para Licorería */
+    --color-primary: #8C2F39; /* Borgoña Profundo - Como un vino tinto añejo */
+    --color-secondary: #D4AF37; /* Dorado Clásico - Evoca licores premium */
+    --color-tertiary: #E0E0E0; /* Gris Claro Suave - Para fondos y elementos sutiles */
+    --color-dark-accent: #3A1F2B; /* Morado Oscuro/Negro Azulado - Elegancia y profundidad */
+    --color-text-dark: #2F2F2F; /* Gris muy oscuro para texto principal */
+    --color-text-light: #F0F0F0; /* Blanco roto para texto sobre fondos oscuros */
+    --color-background: #FDFDFC; /* Blanco Crema Suave - Base clara */
+    --color-border: #C0C0C0; /* Gris Plata - Bordes sutiles */
+
+    /* Fuentes */
+    --font-family-inter: 'Inter', sans-serif;
+    --font-family-fira: 'Fira Code', monospace; /* Útil para logos o elementos distintivos */
+
+    /* Sombras y efectos */
+    --shadow-light: 0 4px 10px rgba(0, 0, 0, 0.15); /* Sombra más definida */
+    --shadow-hover: 0 10px 18px rgba(0, 0, 0, 0.25); /* Sombra más prominente al hover */
+
+    /* Transiciones */
+    --transition-fast: 0.3s ease-in-out;
+    --transition-medium: 0.5s ease-in-out;
+    --transition-slow: 0.8s ease-in-out;
+}
+
+.image-nosotros{
+    border-radius: 50%;
+    align-items: center;
+}
+
+/* ========================================
+   2. RESET Y ESTILOS BASE
+   ======================================== */
+/* Animación para el logo y las imágenes con borde redondeado */
+.header__logo:hover,
+.image-radius:hover {
+  transform: scale(1.05); /* Ligeramente más grande */
+  transition: transform var(--transition-fast);
+}
+
+/* Animación de entrada para elementos clave */
+body {
+    font-family: var(--font-family-inter);
+    color: var(--color-text-dark);
+    line-height: 1.6;
+    background-color: var(--color-background);
+    opacity: 0; /* Inicialmente oculto */
+    animation: fadeIn var(--transition-medium) forwards; /* Animación de aparición */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+
+a {
+    text-decoration: none;
+    color: var(--color-primary); /* Color primario para enlaces */
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--color-secondary); /* Dorado al hover */
+}
+
+ul {
+    list-style: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-family-inter);
+    color: var(--color-dark-accent); /* Color oscuro para encabezados */
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--color-dark-accent); /* Asegurar color oscuro para h2 */
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.9rem 1.8rem; /* Ligeramente más grande */
+    background-color: var(--color-primary);
+    color: var(--color-text-light); /* Texto claro para botones */
+    border-radius: 5px; /* Bordes más rectos, elegantes */
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em; /* Espaciado entre letras */
+    transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.btn:hover {
+    background-color: var(--color-secondary); /* Dorado al hover */
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+    color: var(--color-dark-accent); /* Texto oscuro al hover para contraste */
+}
+
+/* ========================================
+   3. ESTILOS DEL HEADER
+   ======================================== */
+.header {
+    background-color: var(--color-dark-accent); /* Fondo oscuro para el header */
+    box-shadow: var(--shadow-light);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    animation: slideDown 0.6s ease-out;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(0); }
+}
+
+.header__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+}
+
+.header__logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.header__logo h3 {
+    margin: 0;
+    font-family: var(--font-family-fira);
+    font-size: 1.5rem;
+    color: var(--color-secondary); /* Dorado para el logo */
+}
+
+.header__logo img {
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+}
+
+.image-radius {
+    border-radius: 50%;
+}
+
+/* Menú de hamburguesa */
+.header__menu-toggle {
+    display: none;
+}
+
+.header__menu-button {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+    cursor: pointer;
+    z-index: 1001;
+    transition: transform var(--transition-fast);
+}
+
+.header__menu-button span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: var(--color-text-light); /* Blanco claro para el icono de hamburguesa */
+    border-radius: 3px;
+    transition: all var(--transition-fast);
+}
+
+/* Estado del menú abierto */
+.header__menu-toggle:checked ~ .header__menu-button span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+}
+
+.header__menu-toggle:checked ~ .header__menu-button span:nth-child(2) {
+    opacity: 0;
+}
+
+.header__menu-toggle:checked ~ .header__menu-button span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* Navegación para móvil */
+.nav {
+    display: none;
+}
+
+.nav__list {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    position: absolute;
+    top: 65px;
+    right: 0;
+    width: 100%;
+    background-color: var(--color-dark-accent); /* Fondo oscuro para el menú móvil */
+    box-shadow: var(--shadow-light);
+    transform: translateY(-100%);
+    transition: transform var(--transition-medium) ease-out;
+}
+
+.header__menu-toggle:checked ~ .nav .nav__list {
+    transform: translateY(0);
+}
+
+.nav__item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Borde sutil */
+}
+
+.nav__link {
+    display: block;
+    padding: 1rem;
+    font-weight: 500;
+    color: var(--color-text-light); /* Texto claro en el menú */
+    position: relative;
+    overflow: hidden;
+}
+
+.nav__link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-secondary); /* Subrayado dorado */
+    transform: translateX(-100%);
+    transition: transform var(--transition-fast);
+}
+
+.nav__link:hover::after {
+    transform: translateX(0);
+}
+
+.nav__link--active {
+    color: var(--color-secondary); /* Dorado para el enlace activo */
+    font-weight: 700;
+}
+
+/* Mostrar menú cuando el checkbox está activo */
+.header__menu-toggle:checked ~ .nav {
+    display: block;
+}
+
+/* ========================================
+   4. SECCIONES PRINCIPALES
+   ======================================== */
+.hero {
+    background-color: var(--color-dark-accent); /* Fondo oscuro para la sección hero */
+    padding: 4rem 0;
+    color: var(--color-text-light); /* Texto claro en la sección hero */
+}
+
+.hero .container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-content h2 {
+    font-size: 2.5rem; /* Título más grande */
+    text-align: center;
+    color: var(--color-secondary); /* Dorado para el título principal */
+    animation: slideInLeft var(--transition-medium) ease-out;
+}
+
+.hero-content p {
+    font-size: 1.15rem; /* Texto de párrafo ligeramente más grande */
+    color: var(--color-tertiary); /* Gris claro para el párrafo */
+    max-width: 600px;
+    margin: 0 auto 1.5rem;
+    animation: slideInRight var(--transition-medium) ease-out;
+}
+/* Sección de Marcas Destacadas */
+.section-marcas {
+    padding: 4rem 0;
+    background-color: var(--color-tertiary); /* Fondo gris claro para esta sección */
+    text-align: center;
+}
+
+.section-marcas h2 {
+    color: var(--color-dark-accent); /* Título oscuro */
+}
+
+.section-marcas .section-subtitle {
+    font-size: 1.1rem;
+    color: var(--color-text-dark);
+    max-width: 700px;
+    margin: 0 auto 3rem; /* Margen inferior para separar de los logos */
+}
+
+.marcas-grid {
+    display: grid;
+    /* Ajusta minmax si quieres más control sobre el ancho mínimo de cada columna.
+       Por ejemplo, si quieres que sean más pequeñas, puedes bajar 120px a 100px o 80px. */
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); /* Columnas responsivas, tamaño mínimo ajustado */
+    gap: 2rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.marca-item {
+    background-color: var(--color-background); /* Fondo blanco crema para cada logo */
+    padding: 1rem; /* Reducir el padding alrededor del logo para que la caja sea más pequeña */
+    border-radius: 8px;
+    box-shadow: var(--shadow-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    opacity: 0;
+    transform: translateY(20px);
+    /* Puedes añadir un height fijo si quieres que todas las cajas sean del mismo tamaño,
+       pero ten cuidado de no distorsionar las imágenes */
+    /* height: 120px; */
+}
+
+.marca-item:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: var(--shadow-hover);
+}
+
+.marca-item img {
+    max-width: 80px; /* ¡Este es el valor clave! Reduce este número para hacer los logos más pequeños */
+    height: auto; /* Mantiene la proporción de la imagen */
+    /* Asegúrate de que no haya ninguna otra regla de estilo que esté sobrescribiendo esto (ej. un width: 100% en otro lugar) */
+    filter: grayscale(80%);
+    transition: filter var(--transition-fast), transform var(--transition-fast);
+}
+
+.marca-item:hover img {
+    filter: grayscale(0%);
+    /* Opcional: una pequeña escala al pasar el ratón */
+    transform: scale(1.1);
+}
+
+/* Animación de aparición al hacer scroll (la misma que para .feature-item) */
+.animate-on-scroll {
+    animation: fadeInUp var(--transition-medium) ease-out forwards;
+    animation-timeline: view();
+    animation-range: entry 20% cover 50%;
+}
+
+
+/* ... (resto del código CSS para .section-testimonios, .cta, .section-contacto, footer) ... */
+
+
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.hero-image video {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: var(--shadow-light);
+    animation: zoomIn var(--transition-medium) ease-out;
+    border: 3px solid var(--color-secondary); /* Borde dorado alrededor del video */
+}
+
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Sección de productos */
+.section-producto {
+    padding: 4rem 0;
+    background-color: var(--color-background);
+}
+
+.features-grid {
+    display: grid;
+    gap: 2rem;
+    text-align: center;
+    padding-bottom: 2rem;
+}
+
+.feature-item {
+    background-color: var(--color-tertiary); /* Fondo de tarjeta gris claro */
+    padding: 2.5rem; /* Más padding */
+    border-radius: 8px; /* Bordes más suaves */
+    box-shadow: var(--shadow-light);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    opacity: 100;
+    transform: translateY(20px);
+    border: 1px solid var(--color-border); /* Borde sutil */
+}
+
+.feature-item:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+    background-color: var(--color-background); /* Ligeramente más claro al hover */
+}
+
+.feature-item a {
+    color: inherit;
+}
+
+.feature-item figure {
+    margin-bottom: 1rem;
+}
+
+.feature-item img {
+    width: 120px; /* Imágenes más grandes */
+    height: auto;
+    transition: transform var(--transition-fast);
+}
+
+.feature-item:hover img {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.feature-item h3 {
+    color: var(--color-primary); /* Borgoña para títulos de productos */
+    margin-bottom: 0.5rem;
+    font-size: 1.35rem; /* Título de producto más grande */
+}
+
+.card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    font-weight: bold;
+    color: var(--color-dark-accent); /* Color oscuro para el texto de la tarjeta */
+}
+
+.card i {
+    font-size: 1.4rem; /* Icono más grande */
+    transition: transform var(--transition-fast);
+    color: var(--color-primary); /* Color primario para el icono */
+}
+
+.card:hover i {
+    transform: translateX(5px);
+}
+
+/* Animación de aparición al hacer scroll (para .feature-item) */
+.animate-on-scroll {
+    animation: fadeInUp var(--transition-medium) ease-out forwards;
+    animation-timeline: view();
+    animation-range: entry 20% cover 50%;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* Sección de contacto */
+.section-contacto {
+    padding: 0;
+    background-color: var(--color-dark-accent); /* Fondo oscuro para contacto */
+    color: var(--color-text-light); /* Texto claro para la sección de contacto */
+}
+
+.container-mapa {
+    padding: 3rem 1rem; /* Más padding */
+}
+
+.container-mapa h2 {
+    text-align: center;
+    color: var(--color-secondary); /* Dorado para el título de contacto */
+}
+
+.section-contacto iframe {
+    width: 100%;
+    height: 450px; /* Altura fija para el mapa */
+    border: none;
+    display: block;
+    animation: fadeIn var(--transition-medium) ease-out;
+    border-radius: 8px; /* Bordes suaves para el mapa */
+    box-shadow: var(--shadow-light); /* Sombra para el mapa */
+}
+
+/* CONTAC-FORM*/
+.contact-form {
+    max-width: 600px;
+    margin: 40px auto; /* Más margen */
+    padding: 30px; /* Más padding */
+    background: rgba(255,255,255,0.05); /* Fondo muy sutil y transparente */
+    border-radius: 10px;
+    animation: slideInUp var(--transition-medium) ease-out;
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Borde sutil */
+}
+
+@keyframes slideInUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: calc(100% - 20px);
+    padding: 12px; /* Más padding */
+    margin-bottom: 20px; /* Más margen inferior */
+    border: 1px solid var(--color-border); /* Borde definido */
+    border-radius: 5px;
+    font-size: 1.05em;
+    background-color: var(--color-background); /* Fondo claro para campos */
+    color: var(--color-text-dark);
+    transition: all var(--transition-fast);
+}
+
+.contact-form input[type="text"]:focus,
+.contact-form input[type="email"]:focus,
+.contact-form textarea:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--color-primary); /* Borde primario al enfocar */
+    border-color: var(--color-primary);
+}
+
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 120px; /* Altura mínima mayor */
+}
+
+.contact-form button {
+    width: 100%;
+    padding: 14px; /* Más padding */
+    background: var(--color-primary);
+    color: var(--color-text-light);
+    border: none;
+    border-radius: 5px;
+    font-size: 1.3em; /* Tamaño de fuente mayor */
+    cursor: pointer;
+    transition: background-color var(--transition-fast), transform var(--transition-fast);
+    font-weight: bold;
+    letter-spacing: 0.08em; /* Más espaciado */
+}
+
+.contact-form button:hover {
+    background: var(--color-secondary); /* Dorado al hover */
+    transform: translateY(-2px);
+    color: var(--color-dark-accent); /* Texto oscuro al hover */
+}
+
+
+/* ========================================
+   5. FOOTER
+   ======================================== */
+.footer {
+    background-color: var(--color-dark-accent); /* Fondo oscuro para el footer */
+    color: var(--color-text-light); /* Texto claro */
+    padding: 2.5rem 0; /* Más padding */
+    text-align: center;
+}
+
+.footer__container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.footer__social {
+    display: flex;
+    gap: 1.8rem; /* Más espacio entre iconos */
+    font-size: 1.8rem; /* Iconos más grandes */
+}
+
+.social-link {
+    color: var(--color-tertiary); /* Color gris claro para iconos sociales */
+    transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.social-link:hover {
+    color: var(--color-secondary); /* Dorado al hover */
+    transform: translateY(-4px) scale(1.15); /* Más pronunciado */
+}
+
+.footer__text {
+    font-size: 0.95rem; /* Ligeramente más grande */
+    color: var(--color-border); /* Color de borde para el texto */
+    line-height: 1.5;
+}
+
+/* ========================================
+   6. MEDIA QUERIES (ADAPTACIÓN A PANTALLAS GRANDES)
+   ======================================== */
+@media (min-width: 768px) {
+    .header__menu-button {
+        display: none;
+    }
+
+    .nav {
+        display: block;
+    }
+
+    .nav__list {
+        position: static;
+        flex-direction: row;
+        gap: 2rem; /* Más espacio entre enlaces en desktop */
+        background-color: transparent;
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        transform: translateY(0);
+    }
+    
+    .nav__item {
+        border-bottom: none;
+    }
+
+    .nav__link {
+        padding: 0;
+    }
+
+    .hero .container {
+        flex-direction: row;
+        text-align: left;
+        justify-content: space-between;
+    }
+    
+    .hero-content {
+        max-width: 50%;
+    }
+
+    .hero-content h2 {
+        text-align: left;
+        font-size: 3rem; /* Título hero más grande en desktop */
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
